@@ -49,7 +49,7 @@ const Header = () => {
     <>
       <header>
         <div
-          className="header relative py-[5px] overflow-hidden max-lg:hidden w-full bg-[#202020] 
+          className="header relative py-[5px] overflow-hidden max-lg:hidden w-full bg-theme1 
             px-2 flex xl:items-center max-xl:flex-col xl:h-[27px]"
         >
           <marquee
@@ -63,7 +63,7 @@ const Header = () => {
         </div>
 
         <div
-          className=" header relative lg:py-1 py-2 w-full lg:bg-gradient-gold bg-black md:px-4 px-2 flex xl:items-center max-xl:flex-col xl:h-[90px]"
+          className=" header relative lg:py-1 py-2 w-full lg:bg-gradient-gold bg-black md:px-4 px-2 flex xl:items-center max-xl:flex-col shadow-[0px_2px_20px_#0129701a] "
         >
           <div className="w-full flex justify-between items-center mb-2">
             <div className="flex items-center gap-1">
@@ -80,47 +80,9 @@ const Header = () => {
               </Link>
             </div>
             <div className="flex  lg:items-center items-end gap-1">
-              {isAuthenticated && (
-
-                <div className="hidden md:flex gap-2 items-center">
-                  {/* Deposit */}
-                  <Link
-                    className="flex items-center gap-2 bg-[#0a7b00] hover:bg-[#086600] text-white 
-               font-semibold px-3 py-1.5 rounded-[4px] text-[14px]"
-                    to={'/wallet/deposit'}
-                  >
-                    <img src={DepositIcon} className="w-[25px]" />
-                    DEPOSIT
-                  </Link>
-
-                  {/* Withdraw */}
-                  <Link
-                    className="flex items-center gap-2 bg-[#ff0000] hover:bg-[#cc0000] text-white 
-               font-semibold px-2 py-1.5 rounded-[4px] text-[14px]"
-                    to={'/wallet/withdraw'}
-                  >
-                    <img src={WithdrawIcon} className="w-[25px]" />
-                    WITHDRAW
-                  </Link>
-                </div>
-              )}
 
 
               <div className="flex justify-center text-center items-center gap-2 text-white">
-                <div
-                  className="border border-white rounded-full px-[17px] py-[5px] 
-             transition-all duration-700 ease-in-out 
-             hidden sm:flex items-center gap-2 cursor-pointer
-             hover:bg-white"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setShowRules(true)}
-                    className="btn-open-rules uppercase font-semibold text-[15px] text-black"
-                  >
-                    Rules
-                  </button>
-                </div>
 
                 <HeaderSearch />
               </div>

@@ -66,33 +66,34 @@ const BottomHeader = () => {
   const [activeTab, setActiveTab] = useState("Cricket"); // default active
 
   const links = [
-    { title: "CRICKET", url: "all-sports/4" },
-    { title: "FOOTBALL", url: "all-sports/1" },
-    { title: "TENNIS", url: "all-sports/2" },
-    { title: "POLITICS", url: "all-sports/40" },
-    { title: "CASINO", url: "/casino" },
-    { title: "SPORTS BOOK", url: "/dashboard" },
-    { title: "HORSE RACING", url: "/all-sports/7" },
-    { title: "GREYHOUND RACING", url: "all-sports/4339" },
+    { title: "INPLAY", url: "all-sports/4",img:"/assets/img/headericon/in-play.png" },
+    { title: "CRICKET", url: "all-sports/4",img:"/assets/img/headericon/in-play.png" },
+    { title: "FOOTBALL", url: "all-sports/1",img:"/assets/img/headericon/in-play.png" },
+    { title: "TENNIS", url: "all-sports/2" ,img:"/assets/img/headericon/in-play.png"},
+    { title: "POLITICS", url: "all-sports/40",img:"/assets/img/headericon/in-play.png" },
+    { title: "CASINO", url: "/casino",img:"/assets/img/headericon/in-play.png" },
+    { title: "SPORTS BOOK", url: "/dashboard",img:"/assets/img/headericon/in-play.png" },
+    { title: "HORSE RACING", url: "/all-sports/7",img:"/assets/img/headericon/in-play.png" },
+    { title: "GREYHOUND RACING", url: "all-sports/4339",img:"/assets/img/headericon/in-play.png" },
 
-    { title: "BINARY", url: "all-sports/990" },
+    { title: "BINARY", url: "all-sports/990",img:"/assets/img/headericon/in-play.png" },
 
-    { title: "KABADDI", url: "all-sports/66" },
-    { title: "BASKETBALL", url: "all-sports/15" },
-    { title: "BASEBALL", url: "all-sports/113 " },
-    { title: "TABLETENNIS", url: "all-sports/8" },
-    { title: "VOLLEYBALL", url: "all-sports/18" },
-    { title: "ICE HOCKEY", url: "all-sports/19 " },
-    { title: "RUGBY", url: "all-sports/103 " },
-    { title: "MIXED MARTIAL ARTS", url: "all-sports/3 " },
-    { title: "DARTS", url: "all-sports/115 " },
-    { title: "FUTSAL", url: "all-sports/9 " },
+    { title: "KABADDI", url: "all-sports/66",img:"/assets/img/headericon/in-play.png" },
+    { title: "BASKETBALL", url: "all-sports/15",img:"/assets/img/headericon/in-play.png" },
+    { title: "BASEBALL", url: "all-sports/113 ",img:"/assets/img/headericon/in-play.png" },
+    { title: "TABLETENNIS", url: "all-sports/8" ,img:"/assets/img/headericon/in-play.png"},
+    { title: "VOLLEYBALL", url: "all-sports/18",img:"/assets/img/headericon/in-play.png" },
+    { title: "ICE HOCKEY", url: "all-sports/19 ",img:"/assets/img/headericon/in-play.png" },
+    { title: "RUGBY", url: "all-sports/103 ",img:"/assets/img/headericon/in-play.png" },
+    { title: "MIXED MARTIAL ARTS", url: "all-sports/3 ",img:"/assets/img/headericon/in-play.png" },
+    { title: "DARTS", url: "all-sports/115 " ,img:"/assets/img/headericon/in-play.png"},
+    { title: "FUTSAL", url: "all-sports/9 ",img:"/assets/img/headericon/in-play.png" },
   ];
 
   return (
     <div className="w-full">
       {/* ⭐ TOP TAB BAR (button-based) */}
-      <div className="w-full bg-white max-md:bg-[#DEDDDD] lg:hidden border-b h-45px] flex overflow-x-auto whitespace-nowrap ">
+      <div className="w-full bg-gradient-light bg-[#212121] lg:hidden border-b h-45px] flex overflow-x-auto whitespace-nowrap ">
         {sportTabs.map((item) => (
           <NavLink
             to={item.url}
@@ -114,31 +115,20 @@ const BottomHeader = () => {
       </div>
 
       {/* ⭐ Existing Old Bottom Links (no change) */}
-      <div className="w-full lg:bg-[#202020] max-lg:hidden bg-[#DEDDDD] h-[40px] border-b-0 whitespace-nowrap overflow-x-auto">
-        <div className="flex h-full lg:items-center lg:text-[13px] text-xs lg:font-bold whitespace-nowrap text-white">
-          {links.map((item, index) => (
-            <div
-              key={item.title}
-              className="flex items-center max-lg:border-r border-[#cccccc]"
+      <div className="w-full flex items-center gap-[3.2px] bg-gradient-light py-1.5 bg-[#212121] whitespace-nowrap overflow-x-auto border-y border-t-[#4c4c4c] border-b-[#333]">
+        {links.map((item, index) => (
+            <NavLink
+              key={index}
+              to={item.url}
+              className={({ isActive }) =>
+                `flex items-center border tracking-[.0333333333em] min-w-[66px] text-[11px] rounded-full py-[0.35rem] px-[.1rem]
+                ${isActive ? "text-theme1 border-theme1 shadow-[inset_0_8px_26px_-23px_#ffffffbf]" : "text-[#ffffff99] border-transparent"}`
+              }
             >
-              <NavLink
-                to={item.url}
-                className={({ isActive }) =>
-                  `px-4 lg:uppercase text-[12px] tracking-wide transition max-lg:text-black
-                  ${isActive ? "text-[#fffa00]" : "text-white"}`
-                }
-              >
-                {item.title}
-              </NavLink>
-
-              {index !== links.length - 1 && (
-                <span className="text-[#c7a76a] text-[14px] px-2 max-lg:hidden">
-                  •
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
+              <img src={item.img} alt={item.title} className="h-[21px]" />
+              {item.title}
+            </NavLink>
+        ))}
       </div>
     </div>
   );

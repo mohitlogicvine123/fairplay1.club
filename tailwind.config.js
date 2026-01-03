@@ -7,19 +7,18 @@ export default {
   theme: {
     extend: {
       colors : {
-        theme0 : '#C4932F',
-        theme1:"white",
-        theme2 : '#E8D58B',
+        theme1:"#F26C20",
+        theme2 : '#4caf50',
         theme3:"#b88831 ",
-        lightblack: '#212529'
+        darkbg: '#121212'
 
       },
       boxShadow: {
         'custom-gray': '0 0 5px 0 #989898',
       },
        backgroundImage: {
-        'gradient-gold': 'linear-gradient(94deg, #b6842d, #ebda8d 55%, #b7862f)',
-        'gradient-blue-hover': 'linear-gradient(#0f2462, #1a3da6)',
+        'gradient-orange': 'linear-gradient(180deg, #F26C20 0, #F26C20)',
+        'gradient-light': 'linear-gradient(0deg, #0a0a0a80 50%, #323232)',
         'gradient-black': 'linear-gradient(90deg,#686666 50%,#707070)',
       },
       keyframes: {
